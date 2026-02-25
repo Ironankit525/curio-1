@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import chatgptImage from '../assets/ChatGPT Image Feb 25, 2026 at 04_11_11 PM.png';
 
 export default function CTASection() {
     const sectionRef = useRef(null);
@@ -35,7 +36,7 @@ export default function CTASection() {
         >
             {/* Image */}
             <img
-                src="/cta-characters-3d.png"
+                src={chatgptImage}
                 alt="3D Characters"
                 style={{
                     width: 'clamp(200px, 40vw, 350px)',

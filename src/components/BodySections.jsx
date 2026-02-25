@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import QuestionsSection from './QuestionsSection';
+import thoughtCatalogImg from '../assets/thought-catalog-505eectW54k-unsplash.jpg';
+import alesNesetrilImg from '../assets/ales-nesetril-Im7lZjxeLhg-unsplash.jpg';
 
 /* ─── Scroll-reveal hook ─── */
 export function useReveal(threshold = 0.15) {
@@ -21,15 +23,15 @@ export function useReveal(threshold = 0.15) {
 
 /* ─── Palette tokens — Elementis-inspired earth tones on dark ─── */
 export const C = {
-    deep:       '#1B1B20',
-    charcoal:   '#242429',
-    warm:       '#2C2A25',
-    sand:       '#E8E2D8',
-    cream:      '#D4CEC4',
-    muted:      '#7A756D',
-    accent:     '#C8956C',
-    white:      '#F5F2ED',
-    divider:    'rgba(232,226,216,0.08)',
+    deep: '#1B1B20',
+    charcoal: '#242429',
+    warm: '#2C2A25',
+    sand: '#E8E2D8',
+    cream: '#D4CEC4',
+    muted: '#7A756D',
+    accent: '#C8956C',
+    white: '#F5F2ED',
+    divider: 'rgba(232,226,216,0.08)',
 };
 
 export const FONT = "'Inter', sans-serif";
@@ -181,85 +183,109 @@ export default function BodySections() {
                 width: '100vw',
                 position: 'relative'
             }}>
-            {/* ═══════════════════════════════════════════════
+                {/* ═══════════════════════════════════════════════
                 SECTION 1 — "Scroll into ideas. Leave with clarity."
                 Charcoal — first bridge from hero
                 Text LEFT, Image RIGHT
                 ═══════════════════════════════════════════════ */}
-            <section ref={ref1} id="body-spark" style={{
-                ...sectionBase,
-                minHeight: '65vh',
-                height: '65vh',
-                padding: 'clamp(4rem, 8vw, 8rem) 6%',
-                background: 'transparent',
-            }}>
-                {/* Subtle top divider */}
-                <div style={{
-                    position: 'absolute', top: 0, left: '6%', right: '6%',
-                    height: 1, background: C.divider,
-                }} />
+                <section ref={ref1} id="body-spark" style={{
+                    ...sectionBase,
+                    minHeight: '65vh',
+                    height: '65vh',
+                    padding: 'clamp(4rem, 8vw, 8rem) 6%',
+                    background: 'transparent',
+                }}>
+                    {/* Subtle top divider */}
+                    <div style={{
+                        position: 'absolute', top: 0, left: '6%', right: '6%',
+                        height: 1, background: C.divider,
+                    }} />
 
-                <div style={{ ...container, flexWrap: 'wrap' }}>
-                    {/* Text */}
-                    <div style={textCol}>
-                        <h2 style={{ ...heading(show1), fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, letterSpacing: '-0.04em' }}>
-                            Scroll into ideas.<br />Leave with clarity.
-                        </h2>
-                        <p style={{ ...body(show1), fontSize: 'clamp(1.15rem, 1.4vw, 1.3rem)', fontWeight: 400 }}>
-                            Learning here doesn't start with effort. It starts with curiosity.
-                            You explore ideas like a feed — when something grabs you, we slow it
-                            down until you truly understand it.
-                        </p>
+                    <div style={{ ...container, flexWrap: 'wrap' }}>
+                        {/* Text */}
+                        <div style={textCol}>
+                            <h2 style={{ ...heading(show1), fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, letterSpacing: '-0.04em' }}>
+                                Scroll into ideas.<br />Leave with clarity.
+                            </h2>
+                            <p style={{ ...body(show1), fontSize: 'clamp(1.15rem, 1.4vw, 1.3rem)', fontWeight: 400 }}>
+                                Learning here doesn't start with effort. It starts with curiosity.
+                                You explore ideas like a feed — when something grabs you, we slow it
+                                down until you truly understand it.
+                            </p>
 
+                        </div>
+
+                        {/* Visual */}
+                        <div style={visualCol}>
+                            <img
+                                src={alesNesetrilImg}
+                                alt="Concept Feed Illustration"
+                                style={{
+                                    width: '100%',
+                                    maxWidth: 520,
+                                    aspectRatio: '1 / 1',
+                                    objectFit: 'cover',
+                                    borderRadius: 16,
+                                    opacity: show1 ? 1 : 0,
+                                    transform: show1 ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
+                                    transition: 'opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)',
+                                    transitionDelay: '0.3s',
+                                    boxShadow: '0 24px 40px rgba(0,0,0,0.4)',
+                                    border: `1px solid rgba(255,255,255,0.05)`,
+                                }}
+                            />
+                        </div>
                     </div>
-
-                    {/* Visual */}
-                    <div style={visualCol}>
-                        <ImagePlaceholder
-                            show={show1}
-                            label="Concept feed / scrolling interface"
-                            hint="Add a screenshot of the Curio feed UI here"
-                        />
-                    </div>
-                </div>
-            </section>
+                </section>
 
 
-            {/* ═══════════════════════════════════════════════
+                {/* ═══════════════════════════════════════════════
                 SECTION 2 — "Start where your curiosity pulls you."
                 Warm — subtle tonal shift
                 Image LEFT, Text RIGHT
                 ═══════════════════════════════════════════════ */}
-            <section ref={ref2} id="body-different" style={{
-                ...sectionBase,
-                minHeight: '65vh',
-                height: '65vh',
-                padding: 'clamp(4rem, 8vw, 8rem) 6%',
-                background: 'transparent',
-            }}>
-                <div style={{ ...container, flexWrap: 'wrap' }}>
-                    {/* Visual */}
-                    <div style={visualCol}>
-                        <ImagePlaceholder
-                            show={show2}
-                            label="Concept tree / learning path"
-                            hint="Add illustration showing branching topics here"
-                        />
-                    </div>
+                <section ref={ref2} id="body-different" style={{
+                    ...sectionBase,
+                    minHeight: '65vh',
+                    height: '65vh',
+                    padding: 'clamp(4rem, 8vw, 8rem) 6%',
+                    background: 'transparent',
+                }}>
+                    <div style={{ ...container, flexWrap: 'wrap' }}>
+                        {/* Visual */}
+                        <div style={visualCol}>
+                            <img
+                                src={thoughtCatalogImg}
+                                alt="Concept Tree Illustration"
+                                style={{
+                                    width: '100%',
+                                    maxWidth: 520,
+                                    aspectRatio: '1 / 1',
+                                    objectFit: 'cover',
+                                    borderRadius: 16,
+                                    opacity: show2 ? 1 : 0,
+                                    transform: show2 ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
+                                    transition: 'opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)',
+                                    transitionDelay: '0.3s',
+                                    boxShadow: '0 24px 40px rgba(0,0,0,0.4)',
+                                    border: `1px solid rgba(255,255,255,0.05)`,
+                                }}
+                            />
+                        </div>
 
-                    {/* Text */}
-                    <div style={textCol}>
-                        <h2 style={{ ...heading(show2), fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, letterSpacing: '-0.04em' }}>
-                            No courses.<br />No lectures.<br />No obligation.
-                        </h2>
-                        <p style={{ ...body(show2), fontSize: 'clamp(1.15rem, 1.4vw, 1.3rem)', fontWeight: 400 }}>
-                            Curio is a totally free platform in which you Start where your curiosity pulls you.
-                            We meet you there and break the concept down into clear, simple steps
-                            until it makes complete sense.
-                        </p>
+                        {/* Text */}
+                        <div style={textCol}>
+                            <h2 style={{ ...heading(show2), fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, letterSpacing: '-0.04em' }}>
+                                No courses.<br />No lectures.<br />No obligation.
+                            </h2>
+                            <p style={{ ...body(show2), fontSize: 'clamp(1.15rem, 1.4vw, 1.3rem)', fontWeight: 400 }}>
+                                Curio is a totally free platform in which you Start where your curiosity pulls you.
+                                We meet you there and break the concept down into clear, simple steps
+                                until it makes complete sense.
+                            </p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
             </div>
 
             <QuestionsSection />
